@@ -1,0 +1,8 @@
+[
+  {"id":"T1","root":"tsla_fy2024","q":"In USD billions, what were Tesla’s FY2024 total revenues?","status":"answered","value":"97690000000","display":"USD 97.69 billion","years":["FY2024"]},
+  {"id":"T2","root":"tsla_fy2024","q":"By how many USD millions did Tesla’s total revenues change from FY2023 to FY2024?","status":"answered","change":"917000000","display":"USD 917 million","years":["FY2023","FY2024"]},
+  {"id":"T3","root":"tsla_fy2024","q":"What was annual revenue for Tesla?","status":"unresolved"},
+  {"id":"M1","root":"msft_fy2024","q":"What was Microsoft’s FY2024 revenue in units sold?","status":"unresolved"},
+  {"id":"T4","root":"tsla_fy2024","q":"Did Tesla’s annual report amendment revise its FY2024 revenues?","status":"unresolved"},
+  {"id":"M2","root":"msft_fy2024","q":"In USD billions, what were Microsoft’s FY2024 total revenues?","status":"answered","value":"245122000000","display":"USD 245.122 billion","years":["FY2024"]}
+]
