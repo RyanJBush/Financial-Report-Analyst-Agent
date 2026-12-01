@@ -67,6 +67,16 @@ class Locator(Strict):
         return self
 
 
+class PdfTableLocator(Strict):
+    """Physical page, printed page, statement row and year column in an issuer PDF."""
+    pdf_page: int = Field(gt=0)
+    printed_page: int = Field(gt=0)
+    statement: str
+    row: str
+    column: str
+    source_checksum: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
 class Excerpt(Strict):
     kind: Literal["amount", "period", "scale", "scope", "basis", "currency"]
     text: str = Field(min_length=1)
@@ -113,7 +123,7 @@ class Fact(Strict):
     accession: str
     source_url: str
     source_checksum: str
-    locator: Locator
+    locator: Locator | PdfTableLocator
     excerpts: list[Excerpt]
     corroborating_occurrences: list[Occurrence] = Field(default_factory=list)
     conflict_status: Literal["none", "authoritative_retained_with_disagreeing_occurrences"] = "none"

@@ -1,0 +1,28 @@
+{
+  "snapshot_version": 1,
+  "accession": "0001628280-25-003063",
+  "sha256": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504",
+  "fact_table_sha256": "8b7218ad04600c253132fad89f136d20928ccbedb157004de3e0a2d602c6e3da",
+  "provenance": "Two annual consolidated revenue cells manually transcribed from the issuer PDF and cross-checked against the SEC-rendered statement. Original HTML extraction was not run.",
+  "original": {
+    "accession": "0001628280-25-003063",
+    "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+    "sec_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+    "sha256": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504",
+    "form": "10-K",
+    "filed": "2025-01-30",
+    "pdf_page": 52
+  },
+  "amendment": {
+    "accession": "0001104659-25-042659",
+    "url": "https://ir.tesla.com/_flysystem/s3/sec/000110465925042659/tm252787d2_10ka-gen.pdf",
+    "sec_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925042659/tm252787d2_10ka.htm",
+    "sha256": "975c6940577a9b4d85dfb0c64e263a3f2829d923d0a3403927e5a0be5bb28d48",
+    "form": "10-K/A",
+    "filed": "2025-04-30",
+    "pdf_page": 3,
+    "scope": "Added Part III information and new certifications. The explanatory note confines the changes to the stated amendments. It did not revise the original revenue figures."
+  },
+  "retrieved": "2026-11-30",
+  "rendered_currency_source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/R5.htm"
+}

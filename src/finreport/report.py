@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from finreport.schemas import FactTable
+from finreport.schemas import FactTable, PdfTableLocator
 
 
 def _cell(text: object) -> str:
@@ -28,8 +28,8 @@ def render_fact_table(table: FactTable) -> str:
             f.evidence_id, f.metric, f.original_label, f.raw_amount_text, f.reported_value, f.scale_multiplier,
             f.normalized_value, f.currency_evidence_kind + (f" [{f.currency_unit_id}={f.currency_unit_measure}]" if f.currency_unit_id else ""),
             f"{f.period.label} ({f.period.start} to {f.period.end})", f.scope, f.accounting_basis,
-            loc.statement, loc.printed_page, f"{loc.row} / {loc.column}", f"{loc.table_index}:{loc.row_index}:{loc.cell_index}",
-            loc.element_id or "none",
+            loc.statement, loc.printed_page, f"{loc.row} / {loc.column}", f"PDF page {loc.pdf_page}" if isinstance(loc, PdfTableLocator) else f"{loc.table_index}:{loc.row_index}:{loc.cell_index}",
+            "none" if isinstance(loc, PdfTableLocator) else loc.element_id or "none",
         ]) + " |")
     lines += ["", "## Corroborating occurrences (matching duplicates)", ""]
     for f in table.facts:

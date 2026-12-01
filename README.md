@@ -6,13 +6,52 @@
 
 Independent completion review: [observed results and limitations](docs/INDEPENDENT_REVIEW.md).
 
-An evidence-linked analyst MVP for **one** SEC filing. It answers three kinds of questions about Microsoft's FY2024 Form 10-K from a
+An evidence-linked analyst with a Microsoft HTML-extraction benchmark and a second, reviewed Tesla revenue snapshot. It answers three kinds of questions about Microsoft's FY2024 Form 10-K from a
 verified, source-linked fact table, shows the calculation and the supporting excerpts, says **"unresolved"** instead of guessing,
 and checks any model-written narrative against the verified facts before showing it.
 
-> **Scope, stated up front.** One filing (Microsoft Corporation 10-K, accession 0000950170-24-087843), two annual periods
+> **Original Microsoft benchmark scope.** One filing (Microsoft Corporation 10-K, accession 0000950170-24-087843), two annual periods
 > (FY2024, FY2023), three metrics (revenue, net income, operating cash flow). Every result below describes *this* filing and *these*
 > cases. Nothing here is a claim of general financial-analysis accuracy.
+
+## Tesla original filing and amendment
+
+The second issuer example covers consolidated FY2023 and FY2024 revenue only.
+Tesla reported USD 97.690 billion in FY2024 and USD 96.773 billion in FY2023,
+an increase of USD 917 million (0.95%). The two cells were manually transcribed
+from the issuer PDF, physical page 52 / printed page 49. Its labeled row and
+year columns are PDF locators. The SEC statement rendering corroborates the
+amounts, scale and USD currency. This example uses the project's offline
+reviewed snapshot mode; its HTML extractor was not evaluated on Tesla.
+[Original 10-K, accession 0001628280-25-003063](https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm)
+· [SEC-rendered statement](https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/R5.htm)
+
+Tesla filed amendment 0001104659-25-042659 on April 30, 2025. Its explanatory
+note describes Part III disclosures and certifications. The note limits other
+changes, so the original revenue figures still apply to this filing pair. The
+numeric answer engine leaves an amendment-interpretation question unresolved
+and includes the reviewed filing note in its limitations. [Amendment, explanatory note](https://www.sec.gov/Archives/edgar/data/1318605/000110465925042659/tm252787d2_10ka.htm)
+
+```console
+python -m finreport --root examples/tsla_fy2024 answer "In USD billions, what were Tesla's FY2024 total revenues?"
+python -m finreport --root examples/tsla_fy2024 answer "By how many USD millions did Tesla's total revenues change from FY2023 to FY2024?"
+python evaluation/two-issuers-v1/check.py
+```
+
+The frozen six-question check passed 4/4 Tesla cases (one lookup, one change,
+two unresolved) and 2/2 Microsoft cases (one lookup, one incompatible-unit
+request). It checks decimal calculations, display units, accession, evidence
+IDs, source checksums and locator fields. Five questions were authored by a
+separate Codex reviewer. See the [protocol](evaluation/two-issuers-v1/protocol.md)
+and [recorded results](evaluation/two-issuers-v1/results.json).
+
+To repeat the full-source hash check, download the two issuer-hosted PDFs listed
+in the [snapshot manifest](examples/tsla_fy2024/data/reviewed_snapshot.json) to
+one directory under their original filenames. Run
+`python evaluation/two-issuers-v1/check.py --pdf-dir PATH`. Original PDF SHA-256
+`2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504`;
+amendment PDF SHA-256
+`975c6940577a9b4d85dfb0c64e263a3f2829d923d0a3403927e5a0be5bb28d48`.
 
 ## What it does
 

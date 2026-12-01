@@ -1,0 +1,3 @@
+evaluation/expected_facts.json text eol=lf
+evaluation/answer_cases.json text eol=lf
+examples/tsla_fy2024/**/*.json text eol=lf
