@@ -24,7 +24,7 @@ year columns are PDF locators. The SEC statement rendering corroborates the
 amounts, scale and USD currency. This example uses the project's offline
 reviewed snapshot mode; its HTML extractor was not evaluated on Tesla.
 [Original 10-K, accession 0001628280-25-003063](https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm)
-· [SEC-rendered statement](https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/R5.htm)
+Â· [SEC-rendered statement](https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/R5.htm)
 
 Tesla filed amendment 0001104659-25-042659 on April 30, 2025. Its explanatory
 note describes Part III disclosures and certifications. The note limits other

@@ -1,3 +1,7 @@
 evaluation/expected_facts.json text eol=lf
 evaluation/answer_cases.json text eol=lf
 examples/tsla_fy2024/**/*.json text eol=lf
+# Preserve byte-exact historical Microsoft outputs and verification fixtures.
+examples/msft_fy2024/output/** -text
+tests/real/msft_fy2024/fact_table.json -text
+tests/real/msft_fy2024/source_manifest_imported.json -text
