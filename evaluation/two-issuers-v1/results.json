@@ -1,0 +1,97 @@
+{
+  "per_issuer": {
+    "Tesla, Inc.": 4,
+    "Microsoft Corporation": 2
+  },
+  "cases": [
+    {
+      "id": "T1",
+      "issuer": "Tesla, Inc.",
+      "status": "answered",
+      "accession": "0001628280-25-003063",
+      "evidence_ids": [
+        "REV_2024"
+      ],
+      "value": {
+        "metric": "revenue",
+        "period_label": "FY2024",
+        "normalized_usd": "97690000000",
+        "reported_amount": "97690",
+        "reported_scale_multiplier": 1000000,
+        "display": "USD 97.69 billion"
+      },
+      "reason": null
+    },
+    {
+      "id": "T2",
+      "issuer": "Tesla, Inc.",
+      "status": "answered",
+      "accession": "0001628280-25-003063",
+      "evidence_ids": [
+        "REV_2023",
+        "REV_2024"
+      ],
+      "value": {
+        "metric": "revenue",
+        "prior_period_label": "FY2023",
+        "current_period_label": "FY2024",
+        "absolute_change_usd": "917000000",
+        "absolute_change_display": "USD 917 million",
+        "direction": "increase",
+        "percent_change_exact": "0.9475783534663594184328273382",
+        "percent_change_display": "0.95%",
+        "percent_withheld_reason": null
+      },
+      "reason": null
+    },
+    {
+      "id": "T3",
+      "issuer": "Tesla, Inc.",
+      "status": "unresolved",
+      "accession": "0001628280-25-003063",
+      "evidence_ids": [],
+      "value": null,
+      "reason": "unsupported_question"
+    },
+    {
+      "id": "M1",
+      "issuer": "Microsoft Corporation",
+      "status": "unresolved",
+      "accession": "0000950170-24-087843",
+      "evidence_ids": [],
+      "value": null,
+      "reason": "unsupported_question"
+    },
+    {
+      "id": "T4",
+      "issuer": "Tesla, Inc.",
+      "status": "unresolved",
+      "accession": "0001628280-25-003063",
+      "evidence_ids": [],
+      "value": null,
+      "reason": "unsupported_question"
+    },
+    {
+      "id": "M2",
+      "issuer": "Microsoft Corporation",
+      "status": "answered",
+      "accession": "0000950170-24-087843",
+      "evidence_ids": [
+        "REV_2024"
+      ],
+      "value": {
+        "metric": "revenue",
+        "period_label": "FY2024",
+        "normalized_usd": "245122000000",
+        "reported_amount": "245122",
+        "reported_scale_multiplier": 1000000,
+        "display": "USD 245.122 billion"
+      },
+      "reason": null
+    }
+  ],
+  "source_pdfs_verified": {
+    "0001628280-25-003063": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504",
+    "0001104659-25-042659": "975c6940577a9b4d85dfb0c64e263a3f2829d923d0a3403927e5a0be5bb28d48"
+  }
+}

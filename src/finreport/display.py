@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from finreport.schemas import PdfTableLocator
 from finreport.answers import ChangeValue, LookupValue, Answer, METRIC_LABELS
 from finreport.narrative import NarrativeResult
 
@@ -51,7 +52,10 @@ def render(a: Answer, narrative: NarrativeResult | None = None) -> str:
         for e in a.evidence:
             page = f", printed page {e.locator.printed_page}" if e.locator.printed_page else ""
             out.append(f"  [{e.evidence_id}] {e.original_label} | {e.period_label} | {e.raw_amount_text} (x{e.scale_multiplier:,}) = {e.normalized_value:,} {e.currency}")
-            out.append(f"      {e.locator.statement}{page}; table {e.locator.table_index}, row {e.locator.row_index}, cell {e.locator.cell_index}; "
+            position = (f"PDF page {e.locator.pdf_page}, {e.locator.row}, {e.locator.column}"
+                        if isinstance(e.locator, PdfTableLocator) else
+                        f"table {e.locator.table_index}, row {e.locator.row_index}, cell {e.locator.cell_index}")
+            out.append(f"      {e.locator.statement}{page}; {position}; "
                        f"scope={e.scope}; basis={e.accounting_basis}; currency evidence={e.currency_evidence_kind}")
             out.append(f"      row text: {e.amount_excerpt[:160]}")
             for x in e.supporting_excerpts:

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "source": {
+    "company": "Tesla, Inc.",
+    "cik": "0001318605",
+    "form": "10-K",
+    "accession": "0001628280-25-003063",
+    "fiscal_period_end": "2024-12-31",
+    "filing_date": "2025-01-30",
+    "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+    "checksum": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504"
+  },
+  "facts": [
+    {
+      "evidence_id": "REV_2024",
+      "metric": "revenue",
+      "original_label": "Total revenues",
+      "raw_amount_text": "97,690",
+      "reported_value": "97690",
+      "currency": "USD",
+      "currency_evidence_kind": "statement_header_usd",
+      "scale_multiplier": 1000000,
+      "normalized_value": "97690000000",
+      "period": {
+        "label": "FY2024",
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "scope": "consolidated",
+      "scope_description": "Tesla consolidated operations",
+      "accounting_basis": "US GAAP",
+      "accession": "0001628280-25-003063",
+      "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+      "source_checksum": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504",
+      "locator": {
+        "pdf_page": 52,
+        "printed_page": 49,
+        "statement": "Consolidated Statements of Operations",
+        "row": "Total revenues",
+        "column": "2024",
+        "source_checksum": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504"
+      },
+      "excerpts": [
+        {
+          "kind": "amount",
+          "text": "Total revenues: 97,690 / 96,773 / 81,462",
+          "where": "PDF page 52, printed page 49; columns 2024, 2023, 2022"
+        },
+        {
+          "kind": "period",
+          "text": "Year Ended December 31",
+          "where": "PDF page 52; year columns"
+        },
+        {
+          "kind": "scale",
+          "text": "in millions, except per share data",
+          "where": "PDF page 52; statement heading"
+        },
+        {
+          "kind": "scope",
+          "text": "Consolidated Statements of Operations",
+          "where": "PDF page 52; statement title"
+        },
+        {
+          "kind": "basis",
+          "text": "accounting principles generally accepted in the U.S.",
+          "where": "PDF page 38, printed page 35"
+        },
+        {
+          "kind": "currency",
+          "text": "Consolidated Statements of Operations - USD ($)",
+          "where": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/R5.htm"
+        }
+      ]
+    },
+    {
+      "evidence_id": "REV_2023",
+      "metric": "revenue",
+      "original_label": "Total revenues",
+      "raw_amount_text": "96,773",
+      "reported_value": "96773",
+      "currency": "USD",
+      "currency_evidence_kind": "statement_header_usd",
+      "scale_multiplier": 1000000,
+      "normalized_value": "96773000000",
+      "period": {
+        "label": "FY2023",
+        "start": "2023-01-01",
+        "end": "2023-12-31"
+      },
+      "scope": "consolidated",
+      "scope_description": "Tesla consolidated operations",
+      "accounting_basis": "US GAAP",
+      "accession": "0001628280-25-003063",
+      "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+      "source_checksum": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504",
+      "locator": {
+        "pdf_page": 52,
+        "printed_page": 49,
+        "statement": "Consolidated Statements of Operations",
+        "row": "Total revenues",
+        "column": "2023",
+        "source_checksum": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504"
+      },
+      "excerpts": [
+        {
+          "kind": "amount",
+          "text": "Total revenues: 97,690 / 96,773 / 81,462",
+          "where": "PDF page 52, printed page 49; columns 2024, 2023, 2022"
+        },
+        {
+          "kind": "period",
+          "text": "Year Ended December 31",
+          "where": "PDF page 52; year columns"
+        },
+        {
+          "kind": "scale",
+          "text": "in millions, except per share data",
+          "where": "PDF page 52; statement heading"
+        },
+        {
+          "kind": "scope",
+          "text": "Consolidated Statements of Operations",
+          "where": "PDF page 52; statement title"
+        },
+        {
+          "kind": "basis",
+          "text": "accounting principles generally accepted in the U.S.",
+          "where": "PDF page 38, printed page 35"
+        },
+        {
+          "kind": "currency",
+          "text": "Consolidated Statements of Operations - USD ($)",
+          "where": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/R5.htm"
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "issues": [],
+  "exclusions": []
+}

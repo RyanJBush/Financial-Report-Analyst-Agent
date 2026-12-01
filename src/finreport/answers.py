@@ -33,7 +33,7 @@ from typing import Any, Literal
 
 from pydantic import ValidationError, model_validator
 
-from finreport.schemas import Excerpt, Fact, FactTable, Locator, Strict
+from finreport.schemas import Excerpt, Fact, FactTable, Locator, PdfTableLocator, Strict
 
 ANSWER_SCHEMA_VERSION = 1
 PERCENT_PRECISION = 28
@@ -78,7 +78,7 @@ class EvidenceRef(Strict):
     source_url: str
     source_checksum: str
     currency_evidence_kind: str
-    locator: Locator
+    locator: Locator | PdfTableLocator
     amount_excerpt: str
     supporting_excerpts: list[Excerpt]  # period / scale / scope / basis / currency evidence for this fact
 
@@ -197,6 +197,7 @@ class FactBook:
     verified: bool
     problems: list[str] = field(default_factory=list)
     level: str = "unverified"
+    reviewed_amendment: str | None = None
 
     @classmethod
     def from_reviewed_snapshot(cls, table: FactTable, snapshot: dict[str, Any]) -> "FactBook":
@@ -212,8 +213,12 @@ class FactBook:
                 problems.append(f"fact_checksum_mismatch:{f.evidence_id}")
             if f.accession != table.source.accession:
                 problems.append(f"fact_accession_mismatch:{f.evidence_id}")
+        amendment = snapshot.get("amendment")
+        note = None
+        if amendment and not problems:
+            note = f"Reviewed {amendment['form']} {amendment['accession']}: {amendment['scope']} {amendment['sec_url']}"
         return cls(table=table, verified=not problems, problems=problems,
-                   level="reviewed_snapshot_fact_table_only" if not problems else "unverified")
+                   reviewed_amendment=note, level="reviewed_snapshot_fact_table_only" if not problems else "unverified")
 
     @classmethod
     def from_table(cls, table: FactTable, source_check: dict[str, Any] | None = None, expected_accession: str | None = None) -> "FactBook":
@@ -476,6 +481,7 @@ class Question:
     fiscal_years: tuple[int, ...] = ()
     reason_code: str | None = None
     reason: str | None = None
+    display_scale: int | None = None
 
 
 def _normalize(text: str) -> str:
@@ -485,7 +491,7 @@ def _normalize(text: str) -> str:
 
 
 def _entity_pattern(company: str) -> str:
-    base = re.sub(r"\b(?:corporation|corp\.?|incorporated|inc\.?|company|co\.?)\s*$", "", company.strip(), flags=re.I).strip()
+    base = re.sub(r"\b(?:corporation|corp\.?|incorporated|inc\.?|company|co\.?)\s*$", "", company.strip(), flags=re.I).strip().rstrip(",")
     names = {re.escape(n.lower()) for n in (company, base) if n} | {r"the\s+company"}
     return rf"(?:(?:{'|'.join(sorted(names, key=len, reverse=True))})(?:'s)?\s+)?"
 
@@ -496,9 +502,16 @@ def parse_question(text: str, company: str) -> Question:
     alias_to_key = dict(aliases)
     metric = rf"(?P<metric>{'|'.join(re.escape(a) for a, _ in aliases)})"
     fy = lambda name: rf"(?:fy\s?|fiscal\s+(?:year\s+)?)(?P<{name}>\d{{4}})"  # noqa: E731
+    display_scale = None
+    unit = re.match(r"^(?:in usd (millions?|billions?), |by how many usd (millions?|billions?) did )", q)
+    if unit:
+        word = unit.group(1) or unit.group(2)
+        display_scale = 1_000_000 if word.startswith("million") else 1_000_000_000
+        q = ("how much did " if unit.group(2) else "") + q[unit.end():]
     ent = _entity_pattern(company)
     core = rf"(?:the\s+)?{ent}(?:consolidated\s+)?(?:total\s+)?{metric}"
     patterns = (
+        ("lookup", rf"^what\s+(?:was|were|is)\s+{ent}{fy('y1')}\s+(?:consolidated\s+)?(?:total\s+)?{metric}$"),
         ("lookup", rf"^what\s+(?:was|were|is)\s+{core}\s+(?:in|for|during)\s+{fy('y1')}$"),
         ("change", rf"^how\s+much\s+did\s+{core}\s+change\s+(?:from|between)\s+{fy('y1')}\s+(?:to|and)\s+{fy('y2')}$"),
         ("change", rf"^what\s+(?:was|is)\s+the\s+(?:change|difference)\s+in\s+{ent}(?:consolidated\s+)?(?:total\s+)?{metric}\s+"
@@ -513,7 +526,7 @@ def parse_question(text: str, company: str) -> Question:
         key = alias_to_key[m.group("metric")]
         if kind == "forecast":
             return Question(text, "unsupported", key, years, "forecast_not_supported", None)
-        return Question(text, kind, key, years)  # type: ignore[arg-type]
+        return Question(text, kind, key, years, display_scale=display_scale)  # type: ignore[arg-type]
     if FORECAST_WORDS.search(q):
         return Question(text, "unsupported", None, (), "forecast_not_supported", None)
     if any(re.search(rf"\b{re.escape(w)}\b", q) for w in KNOWN_UNEXTRACTED):
@@ -526,6 +539,8 @@ def parse_question(text: str, company: str) -> Question:
 
 def _limitations(book: FactBook) -> list[str]:
     s = book.table.source
+    if book.reviewed_amendment:
+        return [f"Amounts from original {s.form} {s.accession}.", book.reviewed_amendment]
     return [f"Values are as presented in the selected historical {s.form} (accession {s.accession}) for the fiscal year ended "
             f"{s.fiscal_period_end}. A search for later amendments (10-K/A) has not been performed, so these are not claimed to be "
             "the latest-amended values.",
@@ -590,7 +605,7 @@ def answer_question(text: str, book: FactBook) -> Answer:
         ans = Answer(question=text, question_kind="lookup", status="answered", entity=book.company, evidence=[EvidenceRef.from_fact(fact)],
                      value=LookupValue(metric=fact.metric, period_label=fact.period.label, normalized_usd=fact.normalized_value,
                                        reported_amount=fact.reported_value, reported_scale_multiplier=fact.scale_multiplier,
-                                       display=format_usd(fact.normalized_value, fact.scale_multiplier)),
+                                       display=format_usd(fact.normalized_value, q.display_scale or fact.scale_multiplier)),
                      limitations=_limitations(book), source=book.source())
         expected = [(q.metric, fact.period.label)]
     else:
@@ -612,7 +627,7 @@ def answer_question(text: str, book: FactBook) -> Answer:
             question=text, question_kind="change", status="answered", entity=book.company,
             evidence=[EvidenceRef.from_fact(prior), EvidenceRef.from_fact(current)], calculation=calc,
             value=ChangeValue(metric=current.metric, prior_period_label=prior.period.label, current_period_label=current.period.label,
-                              absolute_change_usd=diff, absolute_change_display=format_usd(diff, scale),
+                              absolute_change_usd=diff, absolute_change_display=format_usd(diff, q.display_scale or scale),
                               direction="increase" if diff > 0 else "decrease" if diff < 0 else "no_change",
                               percent_change_exact=calc.percent_change_exact, percent_change_display=calc.percent_change_display,
                               percent_withheld_reason=calc.percent_withheld_reason),
