@@ -1,3 +1,9 @@
+Disclosure (added after review): the answer parser was extended in commit
+`e44c35a`, after these questions were frozen in `7e0256b`, to accept their
+exact unit-prefix phrasings. This check confirms values, units and citations
+for these six questions only; it is not a held-out parsing result. A separate
+held-out paraphrase set is in `../two-issuers-paraphrase-v1/`.
+
 T1–T4 and M1 were independently written by a separate Codex reviewer before any
 evaluation outputs. The implementation author added M2 to exercise the same display
 conversion on the other issuer, and derived expected numbers separately. There was
