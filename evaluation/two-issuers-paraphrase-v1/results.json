@@ -1,0 +1,86 @@
+{
+  "questions_sha256": "409867666932b1d1afdd564f69b5f97762cd009c242a6d8dfc35e4e10c35529b",
+  "summary": {
+    "cases": 5,
+    "passed": 2,
+    "failed": 3,
+    "status_counts": {
+      "unresolved": 4,
+      "answered": 1
+    },
+    "reason_counts": {
+      "unsupported_question": 3,
+      "metric_not_in_evidence": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "P1",
+      "q": "How much total revenue did Tesla report for fiscal year 2024, in USD billions?",
+      "expected_status": "answered",
+      "status": "unresolved",
+      "exit_code": 1,
+      "reason": "unsupported_question",
+      "evidence_ids": [],
+      "display": null,
+      "passed": false,
+      "failures": [
+        "status 'unresolved' != expected 'answered'"
+      ]
+    },
+    {
+      "id": "P2",
+      "q": "What were Tesla's total revenues in FY2023?",
+      "expected_status": "answered",
+      "status": "answered",
+      "exit_code": 0,
+      "reason": null,
+      "evidence_ids": [
+        "REV_2023"
+      ],
+      "display": "USD 96,773 million",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "P3",
+      "q": "How much did Microsoft's total revenues increase between FY2023 and FY2024, in USD millions?",
+      "expected_status": "answered",
+      "status": "unresolved",
+      "exit_code": 1,
+      "reason": "unsupported_question",
+      "evidence_ids": [],
+      "display": null,
+      "passed": false,
+      "failures": [
+        "status 'unresolved' != expected 'answered'"
+      ]
+    },
+    {
+      "id": "P4",
+      "q": "What net income did Microsoft report for FY2024, expressed in billions of US dollars?",
+      "expected_status": "answered",
+      "status": "unresolved",
+      "exit_code": 1,
+      "reason": "unsupported_question",
+      "evidence_ids": [],
+      "display": null,
+      "passed": false,
+      "failures": [
+        "status 'unresolved' != expected 'answered'"
+      ]
+    },
+    {
+      "id": "P5",
+      "q": "What was Tesla's FY2024 net income?",
+      "expected_status": "unresolved",
+      "status": "unresolved",
+      "exit_code": 1,
+      "reason": "metric_not_in_evidence",
+      "evidence_ids": [],
+      "display": null,
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

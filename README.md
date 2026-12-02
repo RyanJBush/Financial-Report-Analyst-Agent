@@ -45,6 +45,33 @@ IDs, source checksums and locator fields. Five questions were authored by a
 separate Codex reviewer. See the [protocol](evaluation/two-issuers-v1/protocol.md)
 and [recorded results](evaluation/two-issuers-v1/results.json).
 
+**Not a held-out parsing result.** The parser was extended (commit `e44c35a`)
+after these six questions were frozen (commit `7e0256b`), to accept their exact
+unit-prefix phrasings ("In USD billions, ...", "By how many USD millions ...").
+Before that change the M2 phrasing returned `unsupported_question`. This check
+confirms values, units and citations for these six questions only.
+
+**Held-out paraphrase check.** Five new questions were written after `e44c35a`
+and frozen in their own commit before the system was run on them
+([protocol](evaluation/two-issuers-paraphrase-v1/protocol.md),
+[questions](evaluation/two-issuers-paraphrase-v1/questions.json)). Expected
+values come from the already-committed fact tables. The first and only run
+([results](evaluation/two-issuers-paraphrase-v1/results.json)) passed **2 of 5**:
+
+| ID | Question (abridged) | Expected | Observed | Pass |
+|---|---|---|---|---|
+| P1 | Tesla total revenue, fiscal year 2024, in USD billions | answered, USD 97.69 billion | unresolved (`unsupported_question`) | no |
+| P2 | Tesla total revenues in FY2023 | answered, USD 96,773 million | answered, USD 96,773 million, cites `REV_2023` | yes |
+| P3 | Microsoft revenue increase FY2023 to FY2024, in USD millions | answered, USD 33,207 million | unresolved (`unsupported_question`) | no |
+| P4 | Microsoft FY2024 net income, in billions of US dollars | answered, USD 88.136 billion | unresolved (`unsupported_question`) | no |
+| P5 | Tesla FY2024 net income (not in the snapshot) | unresolved | unresolved (`metric_not_in_evidence`) | yes |
+
+Status counts: 1 answered, 4 unresolved (3 `unsupported_question`, 1
+`metric_not_in_evidence`). No case returned a wrong number; the three failures
+are refusals of answerable questions. Unit requests worded differently from the
+frozen six were not understood. The parser was not changed after this run.
+Repeat it with `python evaluation/two-issuers-paraphrase-v1/run.py`.
+
 To repeat the full-source hash check, download the two issuer-hosted PDFs listed
 in the [snapshot manifest](examples/tsla_fy2024/data/reviewed_snapshot.json) to
 one directory under their original filenames. Run
@@ -125,7 +152,7 @@ All numbers below were produced by commands in this repository and are reproduci
 | Check | Result | Evidence |
 |---|---|---|
 | Hosted CI (GitHub Actions) | see the Actions tab; the observed result for the release commit is recorded in [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | `.github/workflows/ci.yml` |
-| Development tests (offline) | 547 passed, 1 skipped on a clean clone on Python 3.11 and 3.13 (the skipped test re-verifies the real filing bytes, which are not in the repository; with the file present 548 pass) | `python -m pytest -q` |
+| Development tests (offline) | 548 passed, 1 skipped on a clean clone (the skipped test re-verifies the real filing bytes, which are not in the repository; with the file present 549 pass). Observed on Python 3.13.7 on 2026-12-01; see hosted CI for 3.11 | `python -m pytest -q` |
 | Regression fixtures | 5 passed | `python -m pytest -q tests/heldout` |
 | Real-filing extraction (6 facts) | 6/6 numeric match + machine acceptance, recorded from a run on the user-supplied filing bytes | `examples/msft_fy2024/output/evaluation_report.json` |
 | Frozen answer cases (40) | value 16/16 · calculation 8/8 · citation validity 40/40 · appropriate non-answers 24/24 (0 false answers, 0 false non-answers) · scripted-narrative validation 16/16 | [`evaluation/results/`](evaluation/results/) |
@@ -233,7 +260,7 @@ data, not redistributed here; only extracted facts, short excerpts and hashes ar
 
 * Built an evidence-linked financial-filing analyst in Python (pydantic, `Decimal`): extracts six source-linked facts from one Microsoft FY2024
   10-K and answers lookup, period-change and unsupported-forecast questions with cited evidence IDs, calculation records and explicit
-  "unresolved" results; 547 offline tests plus 40 self-authored frozen cases pass on Python 3.11 and 3.13 (hosted-CI status: see docs/VERIFICATION.md).
+  "unresolved" results; 548 offline tests plus 40 self-authored frozen cases pass on Python 3.11 and 3.13 (hosted-CI status: see docs/VERIFICATION.md).
 * Added a validated LLM narrative layer (scripted adapter, Claude CLI adapter run live, Anthropic API adapter unit-tested) that rejects model
   text whose numbers, periods, units, direction or citations do not match the verified facts; checked with 33/33 self-run mutation tests
   and a manual review of 4 live-model claims. Scope: one filing; not a claim of general accuracy.

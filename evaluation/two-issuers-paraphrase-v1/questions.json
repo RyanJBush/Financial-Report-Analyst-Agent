@@ -1,0 +1,7 @@
+[
+  {"id":"P1","root":"tsla_fy2024","q":"How much total revenue did Tesla report for fiscal year 2024, in USD billions?","status":"answered","value":"97690000000","unit":"billion","years":["FY2024"],"evidence_ids":["REV_2024"]},
+  {"id":"P2","root":"tsla_fy2024","q":"What were Tesla's total revenues in FY2023?","status":"answered","value":"96773000000","years":["FY2023"],"evidence_ids":["REV_2023"]},
+  {"id":"P3","root":"msft_fy2024","q":"How much did Microsoft's total revenues increase between FY2023 and FY2024, in USD millions?","status":"answered","change":"33207000000","unit":"million","years":["FY2023","FY2024"],"evidence_ids":["REV_2023","REV_2024"]},
+  {"id":"P4","root":"msft_fy2024","q":"What net income did Microsoft report for FY2024, expressed in billions of US dollars?","status":"answered","value":"88136000000","unit":"billion","years":["FY2024"],"evidence_ids":["NI_2024"]},
+  {"id":"P5","root":"tsla_fy2024","q":"What was Tesla's FY2024 net income?","status":"unresolved"}
+]

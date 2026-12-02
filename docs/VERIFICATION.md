@@ -15,6 +15,10 @@ The status of the latest commit is shown on the repository's Actions tab. CI use
 
 ## Clean-clone reproduction (observed)
 
+Note (2026-12-01): this table predates PR #4, which added `tests/dev/test_two_issuers.py`. On the current suite
+`python -m pytest -q` gives **548 passed, 1 skipped** (549 with the real-filing packet present); observed on Python 3.13.7
+in a fresh clone. The counts below are the original build-session record.
+
 Fresh `git clone` of the local repository, fresh virtual environments (`uv venv`), `pip install -e ".[dev]"`:
 
 | Python | `pytest tests/dev` | `pytest tests/heldout` | `finreport demo` | `finreport eval-answers` | hash checks |
